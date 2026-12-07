@@ -1,0 +1,24 @@
+# Frases-fantasma que o Whisper aprendeu de legendas da internet e cospe em trechos
+# silenciosos. Comparacao e por similaridade, nao exata — as variantes mudam.
+# Ver docs/07-qualidade-e-testes.md.
+#
+# ATENCAO: um segmento so e descartado se estiver ISOLADO (cercado de silencio, ou no
+# comeco/fim). Alguem pode legitimamente dizer "obrigado por assistir" no meio da fala.
+
+legendas pela comunidade amara.org
+legendado pela comunidade amara.org
+legendas pela comunidade
+tradução e legendas pela comunidade amara.org
+revisão e legendas pela comunidade
+inscreva-se no canal
+se inscreva no canal
+não esqueça de se inscrever
+deixe seu like e se inscreva
+até o próximo vídeo
+até a próxima
+obrigado por assistir
+obrigado por assistirem
+muito obrigado por assistir
+legendas por
+subtitles by the amara.org community
+transcrição por

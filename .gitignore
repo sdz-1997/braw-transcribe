@@ -1,0 +1,7 @@
+entrada/
+saida/*
+!saida/.gitkeep
+glossario.txt
+correcoes.txt
+*.db
+*.db-journal

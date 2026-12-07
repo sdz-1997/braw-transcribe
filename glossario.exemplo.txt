@@ -1,0 +1,16 @@
+# Glossario de termos — copie para glossario.txt e edite.
+# Depois aponte em config.toml:  [postprocess] glossary_file = "glossario.txt"
+#
+# Linhas soltas: termos que o modelo deve conhecer (nomes proprios, jargao).
+# Linhas com "->": correcao aplicada no texto final.
+
+# --- Nomes proprios e jargao ---
+Blackmagic
+DaVinci Resolve
+Premiere Pro
+BRAW
+
+# --- Correcoes (o_que_sai_errado -> o_que_deveria_ser) ---
+black magic -> Blackmagic
+da vinci -> DaVinci
+brau -> BRAW

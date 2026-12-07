@@ -1,0 +1,106 @@
+# Configuracao do braw-transcribe.
+# Tudo aqui pode ser sobrescrito por flags na linha de comando.
+
+[output]
+# Onde as legendas e transcricoes sao salvas.
+# Deixe vazio ("") para salvar ao lado do arquivo original.
+directory = ""
+
+# Separa em subpastas: legendas\ (srt, vtt) e transcricoes\ (txt, md, json).
+organize_by_type = true
+
+formats = ["srt", "json", "txt"]
+overwrite = false
+
+
+[input]
+audio_track = "downmix"       # "downmix" junta todos os canais; ou o indice do stream
+recursive = false
+
+
+[decupagem]
+# Folha de decupagem: indice navegavel da captacao (metadados + transcricao + miniaturas).
+directory = ""                # vazio = <saida>/decupagem
+recursive = true
+transcribe = true
+thumbnails = true
+thumbnail_interval = 10.0     # segundos entre miniaturas
+thumbnail_width = 960       # exibida em ~250px, mas AMPLIA com um clique — ver doc 10
+max_thumbnails = 24
+# Pastas extras onde procurar proxies (alem de Proxy/ ao lado do clipe).
+# O Blackmagic Proxy Generator cria a subpasta "Proxy" automaticamente.
+proxy_dirs = []
+
+
+[diarize]
+# Separar QUEM fala. Precisa dos modelos: braw-transcribe models --baixar-diarizacao (~33 MB).
+# Custa ~8x tempo real em CPU, contra 33x da transcricao. Ver documentacao/12-diarizacao.md.
+enabled = false
+
+# Quantas pessoas falam. -1 = descobrir sozinho.
+# INFORME quando souber: o automatico estilhaca no audio de microfone de camera (medido: 14 a
+# 16 locutores num clipe de duas vozes). Entrevista quase sempre e 2.
+num_speakers = -1
+
+# Nomes na ordem de aparicao. Vazio = "Locutor 1", "Locutor 2"...
+# Numa captacao com varios clipes a numeracao e a MESMA em todos (identidade global).
+labels = []
+
+# Prefixar a legenda com o nome de quem fala.
+# Desligado: legenda vai queimada na tela do editor, e ativar diarizacao nao deve mudar
+# o que aparece no video sem voce pedir. O .txt e o .md mostram o locutor de qualquer jeito.
+speaker_in_subtitles = false
+
+threshold = 0.5               # agrupamento dentro do clipe; so vale com num_speakers = -1
+match_threshold = 0.7         # reconhecer a mesma voz em OUTRO clipe; medido, ver doc 12
+min_duration_on = 0.3
+min_duration_off = 0.5
+num_threads = 4               # NAO aumentar sem medir: 12 threads ficou 2,3x mais lento que 4
+models_dir = ""               # vazio = ~/.braw-transcribe/modelos
+
+
+[postprocess]
+# Nomes proprios, jargao e correcoes. Ver glossario.exemplo.txt na raiz.
+glossary_file = ""
+
+drop_hallucinations = true
+max_compression_ratio = 2.4
+min_avg_logprob = -1.0
+max_no_speech_prob = 0.6
+
+
+[subtitle]
+max_line_length = 42          # caracteres por linha
+max_lines = 2                 # linhas por legenda
+max_cps = 17                  # caracteres por segundo (so diagnostico)
+min_duration = 0.833          # duracao minima em segundos
+max_duration = 7.0
+
+
+[asr]
+backend = "faster-whisper"
+model = "large-v3"            # "large-v3-turbo" e mais rapido, qualidade um pouco menor
+device = "cuda"
+compute_type = "float16"      # NUNCA "int8" nesta GPU — ver documentacao/09
+language = "pt"
+batch_size = 8
+beam_size = 5
+condition_on_previous_text = false   # mitigacao de alucinacao — nao mude sem medir
+
+
+[vad]
+enabled = true                # detecta fala e descarta silencio ANTES do modelo
+min_silence_duration_ms = 500
+speech_pad_ms = 200
+
+
+[tools]
+# Caminho fixo do FFmpeg. O original em ~/Downloads continua la e intacto, mas depender dele
+# e fragil: uma limpeza de disco ou um "mover pasta" quebraria o projeto inteiro sem aviso.
+ffmpeg_path = ""                 # vazio = procura no PATH
+ffprobe_path = ""
+
+
+[performance]
+jobs = 4
+cache_dir = ""                # vazio = ~/.braw-transcribe/cache

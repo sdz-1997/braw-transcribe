@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+
+# Midia de teste — pesada demais para versionar
+tests/fixtures/*.wav
+
+bench/reference/*.wav
+bench/RESULTADOS.md
