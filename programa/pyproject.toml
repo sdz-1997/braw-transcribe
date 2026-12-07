@@ -1,7 +1,16 @@
 [project]
 name = "braw-transcribe"
 version = "0.1.0"
-description = "Pipeline local de transcrição pt-BR com suporte a Blackmagic RAW (.braw)"
+description = "Offline speech-to-text and footage logging for Blackmagic RAW (.braw), tuned for Brazilian Portuguese"
+license = "MIT"
+authors = [{ name = "sdz-1997" }]
+keywords = ["blackmagic", "braw", "transcription", "whisper", "video-editing", "subtitles"]
+classifiers = [
+    "Programming Language :: Python :: 3.12",
+    "Operating System :: Microsoft :: Windows",
+    "Topic :: Multimedia :: Video",
+    "Natural Language :: Portuguese (Brazilian)",
+]
 requires-python = ">=3.12,<3.13"
 dependencies = [
     "typer>=0.15.0",
@@ -43,6 +52,13 @@ dev = [
 [build-system]
 requires = ["hatchling"]
 build-backend = "hatchling.build"
+
+[project.urls]
+Homepage = "https://github.com/sdz-1997/braw-transcribe"
+Issues = "https://github.com/sdz-1997/braw-transcribe/issues"
+
+[tool.hatch.build.targets.sdist]
+include = ["src/", "tests/", "pyproject.toml"]
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/braw_transcribe"]

@@ -1,0 +1,21 @@
+# Publica no PyPI quando um release e criado no GitHub.
+# Usa "trusted publishing": nenhuma senha ou token fica guardado no repositorio.
+# Configuracao unica no PyPI: Account > Publishing > Add a pending publisher
+#   owner: sdz-1997 · repository: braw-transcribe · workflow: publish.yml · environment: pypi
+name: Publish to PyPI
+
+on:
+  release:
+    types: [published]
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv build --directory programa --out-dir ../dist
+      - uses: pypa/gh-action-pypi-publish@release/v1

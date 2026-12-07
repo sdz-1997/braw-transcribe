@@ -4,6 +4,10 @@ Offline speech-to-text and footage logging for **Blackmagic RAW (`.braw`)** and 
 
 Point it at a clip and get subtitles. Point it at a whole shoot folder and get a searchable logging sheet with thumbnails, camera metadata and a timecoded transcript of every clip.
 
+![Searching a shoot for a spoken word, then filtering by speaker](docs/demo.gif)
+
+<sub>The demo uses made-up clips and placeholder frames. Generate it yourself with `uv run python demo/gerar_demo.py` inside `programa/`.</sub>
+
 > Docs inside `documentacao/` and the CLI messages are in Portuguese. Issues and PRs in English or Portuguese are welcome.
 
 ## Why

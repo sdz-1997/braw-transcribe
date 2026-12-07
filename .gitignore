@@ -5,3 +5,5 @@ glossario.txt
 correcoes.txt
 *.db
 *.db-journal
+programa/demo/saida/
+programa/demo/frames/
